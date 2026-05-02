@@ -13,8 +13,8 @@ import (
 	"time"
 
 	"github.com/google/uuid"
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/flow/exporter"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/flow/exporter"
 	pbflow "github.com/gravitl/netmaker/grpc/flow"
 	"github.com/gravitl/netmaker/logger"
 	"github.com/gravitl/netmaker/models"

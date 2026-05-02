@@ -1,4 +1,4 @@
-name: Publish Netclient-Userspace Docker
+name: Publish Fomiclient-Userspace Docker
 
 on:
   workflow_dispatch:
@@ -28,8 +28,8 @@ jobs:
         with:
           context: .
           platforms: linux/amd64, linux/arm64, linux/arm/v7
-          file: ./Dockerfile-netclient-multiarch-userspace
+          file: ./Dockerfile-fomiclient-multiarch-userspace
           push: true
           tags: |
-            gravitl/netclient-go:${{ github.event.inputs.tag }}
-            gravitl/netclient-go:latest
+            gravitl/fomiclient-go:${{ github.event.inputs.tag }}
+            gravitl/fomiclient-go:latest

@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/ncutils"
 	"github.com/gravitl/netmaker/models"
 	"gopkg.in/yaml.v3"
 )

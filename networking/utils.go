@@ -4,7 +4,7 @@ import (
 	"net"
 	"time"
 
-	"github.com/gravitl/netclient/config"
+	"github.com/dinhkarate/netclient/config"
 	"golang.zx2c4.com/wireguard/wgctrl/wgtypes"
 )
 

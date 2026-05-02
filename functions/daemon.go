@@ -19,18 +19,18 @@ import (
 
 	mqtt "github.com/eclipse/paho.mqtt.golang"
 	externalip "github.com/glendc/go-external-ip"
-	"github.com/gravitl/netclient/auth"
-	"github.com/gravitl/netclient/cache"
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/daemon"
-	"github.com/gravitl/netclient/dns"
-	"github.com/gravitl/netclient/firewall"
-	"github.com/gravitl/netclient/flow"
-	"github.com/gravitl/netclient/local"
-	"github.com/gravitl/netclient/ncutils"
-	"github.com/gravitl/netclient/networking"
-	"github.com/gravitl/netclient/stun"
-	"github.com/gravitl/netclient/wireguard"
+	"github.com/dinhkarate/netclient/auth"
+	"github.com/dinhkarate/netclient/cache"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/daemon"
+	"github.com/dinhkarate/netclient/dns"
+	"github.com/dinhkarate/netclient/firewall"
+	"github.com/dinhkarate/netclient/flow"
+	"github.com/dinhkarate/netclient/local"
+	"github.com/dinhkarate/netclient/ncutils"
+	"github.com/dinhkarate/netclient/networking"
+	"github.com/dinhkarate/netclient/stun"
+	"github.com/dinhkarate/netclient/wireguard"
 	"github.com/gravitl/netmaker/logger"
 	"github.com/gravitl/netmaker/logic"
 	"github.com/gravitl/netmaker/models"
@@ -59,7 +59,7 @@ type cachedMessage struct {
 
 // Daemon runs netclient daemon
 func Daemon() {
-	slog.Info("starting netclient daemon", "version", config.Version)
+	slog.Info("starting fomiclient daemon", "version", config.Version)
 	daemon.SetDaemonMode()
 	daemon.RemoveAllLockFiles()
 	if err := ncutils.SavePID(); err != nil {
@@ -80,7 +80,7 @@ func Daemon() {
 	for {
 		select {
 		case <-quit:
-			slog.Info("shutting down netclient daemon")
+			slog.Info("shutting down fomiclient daemon")
 			dns.GetDNSServerInstance().Stop()
 			_ = flow.GetManager().Stop()
 			//check if it needs to restore the default gateway
@@ -152,7 +152,7 @@ func closeRoutines(closers []context.CancelFunc, wg *sync.WaitGroup) {
 func startGoRoutines(wg *sync.WaitGroup) context.CancelFunc {
 	ctx, cancel := context.WithCancel(context.Background())
 	if _, err := config.ReadNetclientConfig(); err != nil {
-		slog.Warn("error reading netclient config file", "error", err)
+		slog.Warn("error reading fomiclient config file", "error", err)
 	}
 
 	config.UpdateNetclient(*config.Netclient())
@@ -199,7 +199,7 @@ func startGoRoutines(wg *sync.WaitGroup) context.CancelFunc {
 
 	if !netclientCfg.IsStaticPort {
 		if freeport, err := ncutils.GetFreePort(ncutils.NetclientDefaultPort, netclientCfg.ListenPort, false); err != nil {
-			slog.Warn("no free ports available for use by netclient", "error", err.Error())
+			slog.Warn("no free ports available for use by fomiclient", "error", err.Error())
 		} else if freeport != netclientCfg.ListenPort {
 			slog.Info("port has changed", "old port", netclientCfg.ListenPort, "new port", freeport)
 			netclientCfg.ListenPort = freeport
@@ -262,16 +262,16 @@ func startGoRoutines(wg *sync.WaitGroup) context.CancelFunc {
 	if updateConfig {
 		config.UpdateNetclient(*netclientCfg)
 		if err := config.WriteNetclientConfig(); err != nil {
-			slog.Warn("error writing endpoint/port netclient config file", "error", err)
+			slog.Warn("error writing endpoint/port fomiclient config file", "error", err)
 		}
 	}
 
 	nc := wireguard.NewNCIface(netclientCfg, config.GetNodes())
 	if err := nc.Create(); err != nil {
-		slog.Error("error creating netclient interface", "error", err)
+		slog.Error("error creating fomiclient interface", "error", err)
 	}
 	if err := nc.Configure(); err != nil {
-		slog.Error("error configuring netclient interface", "error", err)
+		slog.Error("error configuring fomiclient interface", "error", err)
 	}
 	wireguard.SetPeers(true)
 	if len(pullresp.EgressRoutes) > 0 {
@@ -359,7 +359,7 @@ func startGoRoutines(wg *sync.WaitGroup) context.CancelFunc {
 // the client should subscribe to ALL nodes that exist on server locally
 func messageQueue(ctx context.Context, wg *sync.WaitGroup, server *config.Server) {
 	defer wg.Done()
-	slog.Info("netclient message queue started for server:", "server", server.Name)
+	slog.Info("fomiclient message queue started for server:", "server", server.Name)
 	err := setupMQTT(server)
 	if err != nil {
 		slog.Error("unable to connect to broker", "server", server.Broker, "error", err)
@@ -680,7 +680,7 @@ func UpdateKeys() error {
 		Key: host.PrivateKey.PublicKey(),
 	}
 	if err := config.WriteNetclientConfig(); err != nil {
-		slog.Error("error saving netclient config:", "error", err)
+		slog.Error("error saving fomiclient config:", "error", err)
 	}
 	PublishHostUpdate(config.CurrServer, models.UpdateHost)
 	daemon.Restart()

@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"net"
 
-	"github.com/gravitl/netclient/cache"
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/cache"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/ncutils"
 	"github.com/gravitl/netmaker/logger"
 	"golang.org/x/exp/slog"
 	"golang.zx2c4.com/wireguard/wgctrl"

@@ -7,19 +7,19 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/functions"
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/functions"
+	"github.com/dinhkarate/netclient/ncutils"
 	"github.com/spf13/cobra"
 )
 
 // installCmd represents the install command
 var installCmd = &cobra.Command{
 	Use:   "install",
-	Short: "install netclient binary and daemon",
-	Long: `install netclient binary and daemon. For example:
+	Short: "install fomiclient binary and daemon",
+	Long: `install fomiclient binary and daemon. For example:
 
-./netclient install [command options] [arguments]
+./fomiclient install [command options] [arguments]
 
 ensure you specify the full path to then new binary to be installed`,
 	Run: func(cmd *cobra.Command, args []string) {

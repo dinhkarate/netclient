@@ -28,7 +28,7 @@
         "LegalTrademarks": "",
         "OriginalFilename": "",
         "PrivateBuild": "",
-        "ProductName": "Netclient",
+        "ProductName": "Fomiclient",
         "ProductVersion": "v1.5.1.0",
         "SpecialBuild": ""
     },
@@ -38,6 +38,6 @@
             "CharsetID": "04B0"
         }
     },
-    "IconPath": "resources/windows/netclient.ico",
-    "ManifestPath": "resources/windows/netclient.exe.manifest.xml"
+    "IconPath": "resources/windows/fomiclient.ico",
+    "ManifestPath": "resources/windows/fomiclient.exe.manifest.xml"
 }

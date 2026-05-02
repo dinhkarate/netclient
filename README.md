@@ -1,6 +1,6 @@
 <p align="center">
   <a href="https://netmaker.io">
-  <img src="./netclient.png" width="50%"><break/>
+  <img src="./fomiclient.png" width="50%"><break/>
   </a>
 </p>
 
@@ -16,9 +16,9 @@
   </a>
 </p>
 
-# Automated WireGuard® Management Client
+# Fomiclient - Automated WireGuard® Management Client
 
-This is the client for Netmaker networks. To learn more about Netmaker, [see here](http://github.com/gravitl/netmaker).
+This is the fomiclient for Netmaker networks. To learn more about Netmaker, [see here](http://github.com/gravitl/netmaker).
 
 ## Installation
 
@@ -31,17 +31,17 @@ This is the client for Netmaker networks. To learn more about Netmaker, [see her
 ## Join a network
 
 With Token:
-`netclient join -t <token>`
+`fomiclient join -t <token>`
 
 With User (Basic Auth):
-`netclient join -n <net name> -u <username> -s api.<netmaker domain>`
+`fomiclient join -n <net name> -u <username> -s api.<netmaker domain>`
 
 With User (SSO):
-`netclient join -n <net name> -s api.<netmaker domain>`
+`fomiclient join -n <net name> -s api.<netmaker domain>`
 
 ## Interface Exclusion
 
-Netclient excludes certain interfaces from being advertised to peers. By default, the following patterns are excluded: `docker`, `netmaker`, `flannel`, `cni`, and bridge networks.
+Fomiclient excludes certain interfaces from being advertised to peers. By default, the following patterns are excluded: `docker`, `netmaker`, `flannel`, `cni`, and bridge networks.
 
 You can customize excluded interfaces using the `NETCLIENT_EXCLUDE_INTERFACES` environment variable:
 
@@ -54,33 +54,33 @@ NETCLIENT_EXCLUDE_INTERFACES=flannel,cni,calico,weave
 
 ## Commands
 ```
-Netmaker's netclient agent and CLI to manage wireguard networks
+Netmaker's fomiclient agent and CLI to manage wireguard networks
 
 Join, leave, connect and disconnect from netmaker wireguard networks.
 
 Usage:
-  netclient [command]
+  fomiclient [command]
 
 Available Commands:
   completion  Generate the autocompletion script for the specified shell
   connect     connect to a netmaker network
-  daemon      netclient daemon
+  daemon      fomiclient daemon
   disconnect  disconnet from a network
   help        Help about any command
-  install     install netclient binary and daemon
+  install     install fomiclient binary and daemon
   join        join a network
   leave       leave a network
   list        display list of netmaker networks
   pull        get the latest node configuration
-  uninstall   uninstall netclient
+  uninstall   uninstall fomiclient
   version     Displays version information
 
 Flags:
       --config string   use specified config file
-  -h, --help            help for netclient
+  -h, --help            help for fomiclient
   -v, --verbosity int   set logging verbosity 0-4
 
-Use "netclient [command] --help" for more information about a command.
+Use "fomiclient [command] --help" for more information about a command.
 ```
 
 ## Disclaimer
@@ -88,4 +88,4 @@ Use "netclient [command] --help" for more information about a command.
 
 ## License
 
-Netclient's source code and all artifacts in this repository are freely available under the Apache 2.0 License, which can be found here: [LICENSE.txt](./LICENSE.txt).
+Fomiclient's source code and all artifacts in this repository are freely available under the Apache 2.0 License, which can be found here: [LICENSE.txt](./LICENSE.txt).

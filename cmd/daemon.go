@@ -6,15 +6,15 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/gravitl/netclient/functions"
+	"github.com/dinhkarate/netclient/functions"
 	"github.com/spf13/cobra"
 )
 
 // daemonCmd represents the daemon command
 var daemonCmd = &cobra.Command{
 	Use:   "daemon",
-	Short: "netclient daemon",
-	Long:  `netclient daemon gets and sends updates to netmaker server"`,
+	Short: "fomiclient daemon",
+	Long:  `fomiclient daemon gets and sends updates to netmaker server"`,
 	Run: func(cmd *cobra.Command, args []string) {
 		fmt.Println("daemon called")
 		functions.Daemon()

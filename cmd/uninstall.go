@@ -6,18 +6,18 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/gravitl/netclient/functions"
+	"github.com/dinhkarate/netclient/functions"
 	"github.com/spf13/cobra"
 )
 
 // uninstallCmd represents the uninstall command
 var uninstallCmd = &cobra.Command{
 	Use:   "uninstall",
-	Short: "uninstall netclient",
-	Long:  `uninstall netclient and all files:`,
+	Short: "uninstall fomiclient",
+	Long:  `uninstall fomiclient and all files:`,
 
 	Run: func(cmd *cobra.Command, args []string) {
-		fmt.Println("\nremoving netclient binary and supporting files")
+		fmt.Println("\nremoving fomiclient binary and supporting files")
 		faults, err := functions.Uninstall()
 		if err != nil {
 			fmt.Println(err.Error())

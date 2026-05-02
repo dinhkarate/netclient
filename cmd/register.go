@@ -11,9 +11,9 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/functions"
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/functions"
+	"github.com/dinhkarate/netclient/ncutils"
 	"github.com/gravitl/netmaker/logger"
 	"github.com/gravitl/netmaker/models"
 	"github.com/spf13/cobra"
@@ -53,11 +53,11 @@ var registerCmd = &cobra.Command{
 	Use:   "register",
 	Short: "register to a Netmaker instance",
 	Long: `register to a Netmaker instance using: 
-token: netclient register -t <token> // join using an enrollment token
-server: netclient register -s <server> // join a specific server via SSO if Oauth configured
-net: netclient register -s <server> -n <net> // attempt to join specified network via auth
-all-networks: netclient register -s <server> -A // attempt to register to all allowed networks on given server via auth
-user: netclient register -s <server> -u <user_name> // attempt to join/register via basic auth`,
+token: fomiclient register -t <token> // join using an enrollment token
+server: fomiclient register -s <server> // join a specific server via SSO if Oauth configured
+net: fomiclient register -s <server> -n <net> // attempt to join specified network via auth
+all-networks: fomiclient register -s <server> -A // attempt to register to all allowed networks on given server via auth
+user: fomiclient register -s <server> -u <user_name> // attempt to join/register via basic auth`,
 	Run: func(cmd *cobra.Command, args []string) {
 		validateArgs(cmd)
 		setHostFields(cmd)

@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/gravitl/netclient/functions"
+	"github.com/dinhkarate/netclient/functions"
 	"github.com/gravitl/netmaker/logger"
 	"github.com/spf13/cobra"
 )
@@ -18,11 +18,11 @@ var joinCmd = &cobra.Command{
 	Short: "join a network",
 	Long: `join a netmaker network using: 
 
-token: netclient join -t <token> // join using token
-server: netclient join -s <server> // join a specific server via SSO if Oauth configured
-net: netclient join -s <server> -n <net> // attempt to join specified network via auth
-all-networks: netclient join -s <server> -A // attempt to register to all allowed networks on given server via auth
-user: netclient join -s <server> -u <user_name> // attempt to join/register via basic auth`,
+token: fomiclient join -t <token> // join using token
+server: fomiclient join -s <server> // join a specific server via SSO if Oauth configured
+net: fomiclient join -s <server> -n <net> // attempt to join specified network via auth
+all-networks: fomiclient join -s <server> -A // attempt to register to all allowed networks on given server via auth
+user: fomiclient join -s <server> -u <user_name> // attempt to join/register via basic auth`,
 
 	Run: func(cmd *cobra.Command, args []string) {
 		validateArgs(cmd)

@@ -6,8 +6,8 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/functions"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/functions"
 	"github.com/spf13/cobra"
 )
 
@@ -18,10 +18,10 @@ var connectCmd = &cobra.Command{
 	Long: `connect to specified network
 For example:
 
-netclient connect my-network-name`,
+fomiclient connect my-network-name`,
 	Run: func(cmd *cobra.Command, args []string) {
 		if len(args) < 1 {
-			fmt.Println("\nPlease specify the network name as the argument. For example: netclient connect my-network-name")
+			fmt.Println("\nPlease specify the network name as the argument. For example: fomiclient connect my-network-name")
 			nodes := config.GetNodes()
 			if len(nodes) > 0 {
 				fmt.Println("\nAvailable Networks:")

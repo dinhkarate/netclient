@@ -23,7 +23,7 @@ var CurrServer string
 var Servers map[string]Server
 
 // ServerLockFile is a lockfile for controlling access to the server map file on disk
-const ServerLockfile = "netclient-servers.lck"
+const ServerLockfile = "fomiclient-servers.lck"
 
 // Server represents a server configuration
 type Server struct {

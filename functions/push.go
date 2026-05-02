@@ -3,8 +3,8 @@ package functions
 import (
 	"fmt"
 
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/daemon"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/daemon"
 	"github.com/gravitl/netmaker/models"
 )
 

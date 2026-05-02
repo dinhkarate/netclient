@@ -16,7 +16,7 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/ncutils"
 	"github.com/gravitl/netmaker/logger"
 	"github.com/gravitl/netmaker/models"
 	"github.com/gravitl/netmaker/schema"
@@ -26,11 +26,11 @@ import (
 
 const (
 	// LinuxAppDataPath - linux path
-	LinuxAppDataPath = "/etc/netclient/"
+	LinuxAppDataPath = "/etc/fomiclient/"
 	// MacAppDataPath - mac path
-	MacAppDataPath = "/Applications/Netclient/"
+	MacAppDataPath = "/Applications/Fomiclient/"
 	// WindowsAppDataPath - windows path
-	WindowsAppDataPath = "C:\\Program Files (x86)\\Netclient\\"
+	WindowsAppDataPath = "C:\\Program Files (x86)\\Fomiclient\\"
 	// Timeout timelimit for obtaining/releasing lockfile
 	Timeout = time.Second * 5
 	// ConfigLockfile lockfile to control access to config file
@@ -269,18 +269,18 @@ func ReadNetclientConfig() (*Config, error) {
 		}
 	}()
 	lockfile := filepath.Join(os.TempDir(), ConfigLockfile)
-	file := GetNetclientPath() + "netclient.json"
+	file := GetNetclientPath() + "fomiclient.json"
 	if _, err := os.Stat(file); err != nil {
 		if os.IsNotExist(err) {
 			if err := os.MkdirAll(GetNetclientPath(), os.ModePerm); err != nil {
-				slog.Info("error creating netclient config directory", "error", err.Error())
+				slog.Info("error creating fomiclient config directory", "error", err.Error())
 			}
 			if err := os.Chmod(GetNetclientPath(), 0775); err != nil {
-				slog.Info("error setting permissions on netclient config directory", "error", err.Error())
+				slog.Info("error setting permissions on fomiclient config directory", "error", err.Error())
 			}
 			err = WriteNetclientConfig()
 			if err != nil {
-				logger.FatalLog("failed to initialize netclient config", err.Error())
+				logger.FatalLog("failed to initialize fomiclient config", err.Error())
 			}
 		} else {
 			return nil, err
@@ -307,7 +307,7 @@ func WriteNetclientConfig() error {
 	netclientCfgMutex.Lock()
 	defer netclientCfgMutex.Unlock()
 	return WriteJSONAtomic(
-		filepath.Join(GetNetclientPath(), "netclient.json"),
+		filepath.Join(GetNetclientPath(), "fomiclient.json"),
 		netclient,
 		filepath.Join(os.TempDir(), ConfigLockfile),
 		0700,
@@ -325,15 +325,15 @@ func GetNetclientPath() string {
 	}
 }
 
-// GetNetclientInstallPath returns the full path where netclient should be installed based on OS
+// GetNetclientInstallPath returns the full path where fomiclient should be installed based on OS
 func GetNetclientInstallPath() string {
 	switch runtime.GOOS {
 	case "windows":
-		return GetNetclientPath() + "netclient.exe"
+		return GetNetclientPath() + "fomiclient.exe"
 	case "macos":
-		return "/usr/local/bin/netclient"
+		return "/usr/local/bin/fomiclient"
 	default:
-		return "/usr/bin/netclient"
+		return "/usr/bin/fomiclient"
 	}
 }
 

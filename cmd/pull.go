@@ -4,7 +4,7 @@ Copyright © 2022 Netmaker Team <info@netmaker.io>
 package cmd
 
 import (
-	"github.com/gravitl/netclient/functions"
+	"github.com/dinhkarate/netclient/functions"
 	"github.com/gravitl/netmaker/logger"
 	"github.com/spf13/cobra"
 )

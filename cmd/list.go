@@ -4,7 +4,7 @@ Copyright © 2022 Netmaker Team <info@netmaker.io>
 package cmd
 
 import (
-	"github.com/gravitl/netclient/functions"
+	"github.com/dinhkarate/netclient/functions"
 	"github.com/gravitl/netmaker/logger"
 	"github.com/spf13/cobra"
 )
@@ -16,10 +16,10 @@ var listCmd = &cobra.Command{
 	Short: "display list of netmaker networks",
 	Long: `display details of netmaker networks
 long flag provide additional details For example:
-netclient list mynet    //display details of mynet network
-netclient list mynet -l //display extended details of mynet network
-netclient list          //display details of all networks
-netclient list  -l      //display extented details of all networks
+fomiclient list mynet    //display details of mynet network
+fomiclient list mynet -l //display extended details of mynet network
+fomiclient list          //display details of all networks
+fomiclient list  -l      //display extented details of all networks
 `,
 
 	Run: func(cmd *cobra.Command, args []string) {

@@ -7,8 +7,8 @@ import (
 	"os/exec"
 	"strings"
 
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/ncutils"
 	"github.com/gravitl/netmaker/logger"
 	"golang.org/x/exp/slog"
 )
@@ -180,7 +180,7 @@ func (nc *NCIface) Close() {
 // DeleteOldInterface - removes named interface
 func DeleteOldInterface(iface string) {
 	logger.Log(3, "deleting interface", iface)
-	conf := "/Applications/Netclient/config/" + iface + ".conf"
+	conf := "/Applications/Fomiclient/config/" + iface + ".conf"
 	if _, err := ncutils.RunCmd("wg-quick down "+conf, true); err != nil {
 		slog.Error("remove wireguard tunnel", "interface", iface, "error", err)
 	}

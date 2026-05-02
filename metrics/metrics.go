@@ -9,8 +9,8 @@ import (
 	"golang.org/x/exp/slog"
 	//lint:ignore SA1019 Reason: will be switching to a alternative package
 	"github.com/go-ping/ping"
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/ncutils"
 	"github.com/gravitl/netmaker/logger"
 	"github.com/gravitl/netmaker/models"
 	tcp_ping "github.com/gravitl/tcping/ping"

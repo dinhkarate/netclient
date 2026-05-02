@@ -6,7 +6,7 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/gravitl/netclient/functions"
+	"github.com/dinhkarate/netclient/functions"
 	"github.com/gravitl/netmaker/logger"
 	"github.com/spf13/cobra"
 )
@@ -19,7 +19,7 @@ var leaveCmd = &cobra.Command{
 	Long: `leave the specified network 
 For example:
 
-netclient leave my-network`,
+fomiclient leave my-network`,
 	Run: func(cmd *cobra.Command, args []string) {
 		logger.Log(0, "leave called")
 		faults, err := functions.LeaveNetwork(args[0], false)

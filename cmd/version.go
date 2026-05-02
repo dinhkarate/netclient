@@ -7,7 +7,7 @@ import (
 	"fmt"
 	"runtime/debug"
 
-	"github.com/gravitl/netclient/config"
+	"github.com/dinhkarate/netclient/config"
 	"github.com/kr/pretty"
 	"github.com/spf13/cobra"
 )
@@ -16,7 +16,7 @@ import (
 var versionCmd = &cobra.Command{
 	Use:   "version",
 	Short: "Displays version information",
-	Long: `Displays the current version of netclient
+	Long: `Displays the current version of fomiclient
 
 -l, --long flag provides detailed information`,
 	Run: func(cmd *cobra.Command, args []string) {

@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/ncutils"
 	"github.com/gravitl/netmaker/logger"
 	"golang.zx2c4.com/wireguard/wgctrl"
 )

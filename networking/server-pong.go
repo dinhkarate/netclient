@@ -6,9 +6,9 @@ import (
 	"net"
 	"sync"
 
-	"github.com/gravitl/netclient/cache"
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/wireguard"
+	"github.com/dinhkarate/netclient/cache"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/wireguard"
 	"github.com/gravitl/netmaker/logger"
 	"golang.zx2c4.com/wireguard/wgctrl/wgtypes"
 )

@@ -8,7 +8,7 @@ import (
 	"os"
 	"syscall"
 
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/ncutils"
 	"golang.org/x/exp/slog"
 )
 

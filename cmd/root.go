@@ -1,4 +1,4 @@
-// Package cmd command line for netclient
+// Package cmd command line for fomiclient
 /*
 Copyright © 2022 Netmaker Team <info@netmaker.io>
 */
@@ -11,11 +11,11 @@ import (
 	"runtime"
 
 	"github.com/google/uuid"
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/daemon"
-	"github.com/gravitl/netclient/functions"
-	"github.com/gravitl/netclient/ncutils"
-	"github.com/gravitl/netclient/wireguard"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/daemon"
+	"github.com/dinhkarate/netclient/functions"
+	"github.com/dinhkarate/netclient/ncutils"
+	"github.com/dinhkarate/netclient/wireguard"
 	"github.com/gravitl/netmaker/logger"
 	"github.com/gravitl/netmaker/logic"
 	"github.com/gravitl/netmaker/schema"
@@ -30,9 +30,9 @@ import (
 
 // rootCmd represents the base command when called without any subcommands
 var rootCmd = &cobra.Command{
-	Use:   "netclient",
-	Short: "Netmaker's netclient agent and CLI",
-	Long: `Netmaker's netclient agent and CLI to manage wireguard networks
+	Use:   "fomiclient",
+	Short: "Netmaker's fomiclient agent and CLI",
+	Long: `Netmaker's fomiclient agent and CLI to manage wireguard networks
 
 Join, leave, connect and disconnect from netmaker wireguard networks.`,
 	// Uncomment the following line if your bare application
@@ -228,7 +228,7 @@ func InitConfig(viper *viper.Viper) {
 	config.ReadServerConf()
 	config.SetServerCtx()
 	checkConfig()
-	//check netclient dirs exist
+	//check fomiclient dirs exist
 	if _, err := os.Stat(config.GetNetclientPath()); err != nil {
 		if os.IsNotExist(err) {
 			if err := os.Mkdir(config.GetNetclientPath(), os.ModePerm); err != nil {

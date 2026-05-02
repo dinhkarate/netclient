@@ -7,9 +7,9 @@ import (
 	"sort"
 	"sync"
 
-	"github.com/gravitl/netclient/cache"
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/cache"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/ncutils"
 	"github.com/gravitl/netmaker/logger"
 	"github.com/gravitl/netmaker/models"
 	"github.com/gravitl/netmaker/schema"
@@ -17,7 +17,7 @@ import (
 	"golang.zx2c4.com/wireguard/wgctrl/wgtypes"
 )
 
-// NCIface - represents a Netclient network interface
+// NCIface - represents a Fomiclient network interface
 type NCIface struct {
 	Iface       netIface
 	Name        string
@@ -30,7 +30,7 @@ type NCIface struct {
 var netmaker NCIface
 var wgMutex = sync.Mutex{} // used to mutex functions of the interface
 
-// NewNCIFace - creates a new Netclient interface in memory
+// NewNCIFace - creates a new Fomiclient interface in memory
 func NewNCIface(host *config.Config, nodes config.NodeMap) *NCIface {
 	firewallMark := host.FwMark
 	peers := config.Netclient().HostPeers
@@ -92,7 +92,7 @@ type ifaceAddress struct {
 	Metric   uint32
 }
 
-// Close closes a netclient interface
+// Close closes a fomiclient interface
 //func (n *NCIface) Close() error {
 //	wgMutex.Lock()
 //	defer wgMutex.Unlock()

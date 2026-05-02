@@ -4,7 +4,7 @@ WORKDIR /app
 COPY . . 
 
 RUN go mod tidy
-RUN GOOS=linux CGO_ENABLED=0 /usr/local/go/bin/go build -ldflags="-s -w" -o netclient-app .
+RUN GOOS=linux CGO_ENABLED=0 /usr/local/go/bin/go build -ldflags="-s -w" -o fomiclient-app .
 
 # Use version 3.22.3 until this issue is resolved.
 # https://github.com/NetworkConfiguration/openresolv/issues/45
@@ -21,8 +21,8 @@ RUN apk add --no-cache --update \
         ip6tables \
         nftables
 
-COPY --from=builder /app/netclient-app ./netclient
-COPY --from=builder /app/scripts/netclient.sh .
-RUN chmod 0755 netclient && chmod 0755 netclient.sh && ln -s /root/netclient /usr/bin/netclient
+COPY --from=builder /app/fomiclient-app ./fomiclient
+COPY --from=builder /app/scripts/fomiclient.sh .
+RUN chmod 0755 fomiclient && chmod 0755 fomiclient.sh && ln -s /root/fomiclient /usr/bin/fomiclient
 
-ENTRYPOINT ["/bin/bash", "./netclient.sh"]
+ENTRYPOINT ["/bin/bash", "./fomiclient.sh"]

@@ -1,4 +1,4 @@
-name: Publish Netclient Docker
+name: Publish Fomiclient Docker
 
 on:
   workflow_dispatch:

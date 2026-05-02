@@ -13,9 +13,9 @@ import (
 	"unicode"
 
 	"github.com/blang/semver"
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/daemon"
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/daemon"
+	"github.com/dinhkarate/netclient/ncutils"
 	"github.com/minio/selfupdate"
 	"golang.org/x/exp/slog"
 )
@@ -32,7 +32,7 @@ func createDirIfNotExists() error {
 }
 
 func downloadVersion(version string) error {
-	url := fmt.Sprintf("https://github.com/gravitl/netclient/releases/download/%s/netclient-%s-%s", version, runtime.GOOS, runtime.GOARCH)
+	url := fmt.Sprintf("https://github.com/dinhkarate/netclient/releases/download/%s/fomiclient-%s-%s", version, runtime.GOOS, runtime.GOARCH)
 	if runtime.GOOS == "freebsd" {
 		out, err := ncutils.RunCmd("grep VERSION_ID /etc/os-release", false)
 		if err != nil {
@@ -47,7 +47,7 @@ func downloadVersion(version string) error {
 			return fmt.Errorf("get freebsd vesion %v", freebsdVersion)
 		}
 		freebsd := strings.Trim(freebsdVersion[0], "\"")
-		url = fmt.Sprintf("https://github.com/gravitl/netclient/releases/download/%s/netclient-%s%s-%s", version, runtime.GOOS, freebsd, runtime.GOARCH)
+		url = fmt.Sprintf("https://github.com/dinhkarate/netclient/releases/download/%s/fomiclient-%s%s-%s", version, runtime.GOOS, freebsd, runtime.GOARCH)
 	}
 	if runtime.GOARCH == "arm" && runtime.GOOS == "linux" {
 		out, err := ncutils.RunCmd("cat /proc/cpuinfo | grep architecture | head -1 | grep -o -E '[0-9]+'", false)
@@ -59,7 +59,7 @@ func downloadVersion(version string) error {
 		} else if strings.Contains(out, "\n") {
 			out = strings.ReplaceAll(out, "\n", "")
 		}
-		url = fmt.Sprintf("https://github.com/gravitl/netclient/releases/download/%s/netclient-%s-%sv%s", version, runtime.GOOS, runtime.GOARCH, strings.TrimSpace(out))
+		url = fmt.Sprintf("https://github.com/dinhkarate/netclient/releases/download/%s/fomiclient-%s-%sv%s", version, runtime.GOOS, runtime.GOARCH, strings.TrimSpace(out))
 	}
 	res, err := http.Get(url)
 	if err != nil {
@@ -68,7 +68,7 @@ func downloadVersion(version string) error {
 	defer res.Body.Close()
 	if res.StatusCode != http.StatusOK {
 		if res.StatusCode == http.StatusNotFound {
-			return fmt.Errorf("specified version of netclient doesn't exist %s", url)
+			return fmt.Errorf("specified version of fomiclient doesn't exist %s", url)
 		}
 		return fmt.Errorf("error making HTTP request Code: %d", res.StatusCode)
 	}
@@ -112,7 +112,7 @@ func versionLessThan(v1, v2 string) (bool, error) {
 	return sv1.LT(sv2), nil
 }
 
-// UseVersion switches the current netclient version to the one specified if available in the github releases page
+// UseVersion switches the current fomiclient version to the one specified if available in the github releases page
 func UseVersion(version string, rebootDaemon bool) (skip bool, err error) {
 	if IsContainerized() {
 		slog.Warn("skipping auto-upgrade inside container, update the container image instead", "version", version)
@@ -129,7 +129,7 @@ func UseVersion(version string, rebootDaemon bool) (skip bool, err error) {
 			// Give the service time to stop
 			time.Sleep(time.Second * 2)
 		}
-		windowsBinaryURL := fmt.Sprintf("https://github.com/gravitl/netclient/releases/download/%s/netclient-%s-%s.exe", version, runtime.GOOS, runtime.GOARCH)
+		windowsBinaryURL := fmt.Sprintf("https://github.com/dinhkarate/netclient/releases/download/%s/fomiclient-%s-%s.exe", version, runtime.GOOS, runtime.GOARCH)
 		if err := windowsUpdate(windowsBinaryURL); err != nil {
 			// If update failed, try to restart daemon if it was stopped
 			if rebootDaemon {
@@ -149,7 +149,7 @@ func UseVersion(version string, rebootDaemon bool) (skip bool, err error) {
 	if err := createDirIfNotExists(); err != nil {
 		return false, err
 	}
-	filePath = filepath.Join(binPath, "netclient-"+version)
+	filePath = filepath.Join(binPath, "fomiclient-"+version)
 	if _, err := os.Stat(filePath); errors.Is(err, os.ErrNotExist) {
 		if err := downloadVersion(version); err != nil {
 			return false, err
@@ -187,7 +187,7 @@ func UseVersion(version string, rebootDaemon bool) (skip bool, err error) {
 	return false, nil
 }
 
-// windowsUpdate uses a different package and process to upgrade netclient binary on windows
+// windowsUpdate uses a different package and process to upgrade fomiclient binary on windows
 func windowsUpdate(url string) error {
 	resp, err := http.Get(url)
 	if err != nil {

@@ -4,7 +4,7 @@ import (
 	"errors"
 	"os"
 
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/ncutils"
 	"github.com/gravitl/netmaker/logger"
 	"golang.org/x/exp/slog"
 )
@@ -12,7 +12,7 @@ import (
 // setupSystemDDaemon - sets system daemon for supported machines
 func setupSystemDDaemon() error {
 	systemservice := `[Unit]
-Description=Netclient Daemon
+Description=Fomiclient Daemon
 Documentation=https://docs.netmaker.org https://k8s.netmaker.org
 After=network-online.target
 Wants=network-online.target
@@ -21,7 +21,7 @@ Wants=network-online.target
 User=root
 Type=simple
 ExecStartPre=/bin/sleep 17
-ExecStart=/sbin/netclient daemon
+ExecStart=/sbin/fomiclient daemon
 Restart=on-failure
 RestartSec=15s
 
@@ -31,36 +31,36 @@ WantedBy=multi-user.target
 
 	servicebytes := []byte(systemservice)
 
-	if !ncutils.FileExists("/etc/systemd/system/netclient.service") {
-		err := os.WriteFile("/etc/systemd/system/netclient.service", servicebytes, 0644)
+	if !ncutils.FileExists("/etc/systemd/system/fomiclient.service") {
+		err := os.WriteFile("/etc/systemd/system/fomiclient.service", servicebytes, 0644)
 		if err != nil {
 			logger.Log(0, err.Error())
 			return err
 		}
 	}
-	_, _ = ncutils.RunCmd("systemctl enable netclient.service", true)
+	_, _ = ncutils.RunCmd("systemctl enable fomiclient.service", true)
 	_, _ = ncutils.RunCmd("systemctl daemon-reload", true)
 	return nil
 }
 
 // startSystemD - starts systemd service
 func startSystemD() error {
-	logger.Log(3, "calling systemctl start netclient")
-	_, err := ncutils.RunCmd("systemctl start netclient.service", false)
+	logger.Log(3, "calling systemctl start fomiclient")
+	_, err := ncutils.RunCmd("systemctl start fomiclient.service", false)
 	return err
 }
 
 // stopSystemD - tells system to stop systemd
 func stopSystemD() error {
-	logger.Log(3, "calling systemctl stop netclient")
-	_, err := ncutils.RunCmd("systemctl stop netclient.service", false)
+	logger.Log(3, "calling systemctl stop fomiclient")
+	_, err := ncutils.RunCmd("systemctl stop fomiclient.service", false)
 	return err
 }
 
 // restartSystemD - tells system to restart systemd
 func restartSystemD() error {
-	slog.Info("restarting netclient service")
-	_, err := ncutils.RunCmd("systemctl restart netclient.service", false)
+	slog.Info("restarting fomiclient service")
+	_, err := ncutils.RunCmd("systemctl restart fomiclient.service", false)
 	return err
 }
 
@@ -69,12 +69,12 @@ func removeSystemDServices() error {
 	//sysExec, err := exec.LookPath("systemctl")
 	var faults string
 
-	if _, err := ncutils.RunCmd("systemctl disable netclient.service", false); err != nil {
+	if _, err := ncutils.RunCmd("systemctl disable fomiclient.service", false); err != nil {
 		faults = faults + err.Error()
 	}
-	if ncutils.FileExists("/etc/systemd/system/netclient.service") {
-		if err := os.Remove("/etc/systemd/system/netclient.service"); err != nil {
-			logger.Log(0, "Error removing /etc/systemd/system/netclient.service. Please investigate.")
+	if ncutils.FileExists("/etc/systemd/system/fomiclient.service") {
+		if err := os.Remove("/etc/systemd/system/fomiclient.service"); err != nil {
+			logger.Log(0, "Error removing /etc/systemd/system/fomiclient.service. Please investigate.")
 			faults = faults + err.Error()
 		}
 	}

@@ -4,7 +4,7 @@ import (
 	"os"
 	"strings"
 
-	"github.com/gravitl/netclient/config"
+	"github.com/dinhkarate/netclient/config"
 	"github.com/gravitl/netmaker/logic"
 	"github.com/gravitl/netmaker/models"
 )

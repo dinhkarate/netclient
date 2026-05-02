@@ -8,8 +8,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/ncutils"
 	"github.com/gravitl/netmaker/logger"
 	"golang.org/x/exp/slog"
 	"golang.org/x/sys/windows/registry"
@@ -129,7 +129,7 @@ func cleanUp() error {
 	}
 
 	// Stop the service first
-	slog.Info("stopping netclient service")
+	slog.Info("stopping fomiclient service")
 	if err := runWinSWCMD("stop"); err != nil {
 		slog.Warn("failed to stop service (may already be stopped)", "error", err)
 		// Continue even if stop fails - service might not be running
@@ -139,7 +139,7 @@ func cleanUp() error {
 	}
 
 	// Uninstall the service
-	slog.Info("uninstalling netclient service")
+	slog.Info("uninstalling fomiclient service")
 	if err := runWinSWCMD("uninstall"); err != nil {
 		slog.Warn("failed to uninstall service (may not be installed)", "error", err)
 		// Continue even if uninstall fails - service might not exist
@@ -155,13 +155,13 @@ func cleanUp() error {
 	// Wait a bit more to ensure all file handles are released
 	time.Sleep(time.Second * 2)
 
-	// Remove the netclient directory and all files
+	// Remove the fomiclient directory and all files
 	netclientPath := config.GetNetclientPath()
-	slog.Info("removing netclient files", "path", netclientPath)
+	slog.Info("removing fomiclient files", "path", netclientPath)
 
 	// Try to remove files directly first
 	if err := os.RemoveAll(netclientPath); err != nil {
-		slog.Warn("failed to remove netclient directory directly", "error", err, "path", netclientPath)
+		slog.Warn("failed to remove fomiclient directory directly", "error", err, "path", netclientPath)
 		allErrors = append(allErrors, fmt.Sprintf("failed to remove directory: %v", err))
 
 		// If direct removal fails, try using PowerShell to force delete
@@ -177,12 +177,12 @@ func cleanUp() error {
 			slog.Info("PowerShell deletion completed")
 		}
 	} else {
-		slog.Info("successfully removed netclient directory")
+		slog.Info("successfully removed fomiclient directory")
 	}
 
 	// Also try to remove the installed binary if it's in a different location
 	installPath := config.GetNetclientInstallPath()
-	if installPath != netclientPath+"netclient.exe" {
+	if installPath != netclientPath+"fomiclient.exe" {
 		if err := os.Remove(installPath); err != nil && !os.IsNotExist(err) {
 			slog.Warn("failed to remove installed binary", "error", err, "path", installPath)
 			allErrors = append(allErrors, fmt.Sprintf("failed to remove binary: %v", err))
@@ -249,16 +249,16 @@ func writeServiceConfig() error {
 	// Configure log path to preserve logs across restarts
 	// Note: GetNetclientPath() already returns paths with single backslashes
 	// (the \\ in source code is just Go's escape sequence)
-	executablePath := config.GetNetclientPath() + "netclient.exe"
+	executablePath := config.GetNetclientPath() + "fomiclient.exe"
 	workingDir := config.GetNetclientPath()
 	logPath := config.GetNetclientPath() + "logs"
 	// WinSW creates log files based on the wrapper executable name (winsw.exe -> winsw.out.log, winsw.err.log)
 	// Use mode="append" to preserve logs across service restarts
 	// Logs will be created in the logpath: winsw.out.log (stdout) and winsw.err.log (stderr)
 	scriptString := fmt.Sprintf(`<service>
-<id>netclient</id>
-<name>Netclient</name>
-<description>Manages Windows Netclient on one or more Netmaker networks.</description>
+<id>fomiclient</id>
+<name>Fomiclient</name>
+<description>Manages Windows Fomiclient on one or more Netmaker networks.</description>
 <executable>%s</executable>
 <arguments>daemon</arguments>
 <workingdirectory>%s</workingdirectory>
@@ -283,7 +283,7 @@ func writeServiceConfig() error {
 		return err
 	}
 	if !fileExisted {
-		slog.Debug("wrote the daemon config file to the Netclient directory")
+		slog.Debug("wrote the daemon config file to the Fomiclient directory")
 	} else {
 		slog.Debug("updated the daemon config file with log preservation settings")
 	}
@@ -315,7 +315,7 @@ func runWinSWCMD(command string) error {
 	// Log files are named based on the wrapper executable: winsw.out.log and winsw.err.log
 	dirPath := config.GetNetclientPath()
 	winCmd := fmt.Sprintf(`"%swinsw.exe" %s`, dirPath, command)
-	logger.Log(1, "running "+command+" of Windows Netclient daemon")
+	logger.Log(1, "running "+command+" of Windows Fomiclient daemon")
 	// run command and log for success/failure
 	out, err := ncutils.RunCmdFormatted(winCmd, false) // Don't print errors to console for suppressible cases
 	if err != nil {
@@ -328,9 +328,9 @@ func runWinSWCMD(command string) error {
 			logger.Log(1, "service does not exist (already stopped/uninstalled), continuing")
 			return nil
 		}
-		logger.Log(0, "error with "+command+" of Windows Netclient daemon: "+err.Error()+" : "+out)
+		logger.Log(0, "error with "+command+" of Windows Fomiclient daemon: "+err.Error()+" : "+out)
 	} else {
-		logger.Log(1, "successfully ran "+command+" of Windows Netclient daemon")
+		logger.Log(1, "successfully ran "+command+" of Windows Fomiclient daemon")
 	}
 	return err
 }

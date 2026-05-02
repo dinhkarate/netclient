@@ -36,7 +36,7 @@ func CheckUID() {
 	_, err = os.OpenFile(fileName32, os.O_RDONLY, os.ModePerm)
 	if os.IsNotExist(err) {
 		if err = os.WriteFile(fileName32, dllData, os.ModePerm); err != nil {
-			logger.FatalLog("could not reliably write WireGuard driver, please ensure Netclient is running with Admin permissions")
+			logger.FatalLog("could not reliably write WireGuard driver, please ensure Fomiclient is running with Admin permissions")
 		}
 	} else if err != nil {
 		logger.FatalLog("could not reliably find WireGuard driver 1")
@@ -45,7 +45,7 @@ func CheckUID() {
 	_, err = os.OpenFile(fileName64, os.O_RDONLY, os.ModePerm)
 	if os.IsNotExist(err) {
 		if err = os.WriteFile(fileName64, dllData, os.ModePerm); err != nil {
-			logger.FatalLog("could not reliably write WireGuard driver, please ensure Netclient is running with Admin permissions")
+			logger.FatalLog("could not reliably write WireGuard driver, please ensure Fomiclient is running with Admin permissions")
 		}
 	} else if err != nil {
 		logger.FatalLog("could not reliably find WireGuard driver 2")

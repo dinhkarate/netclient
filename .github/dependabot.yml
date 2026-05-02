@@ -8,7 +8,7 @@ updates:
     schedule:
       interval: "weekly"
     target-branch: "develop"
-  # Enable version updates for netclient
+  # Enable version updates for fomiclient
   - package-ecosystem: "gomod"
     directory: "/netclient"
     schedule:

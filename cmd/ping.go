@@ -6,7 +6,7 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/gravitl/netclient/functions"
+	"github.com/dinhkarate/netclient/functions"
 	"github.com/gravitl/netmaker/logger"
 	"github.com/spf13/cobra"
 )
@@ -18,12 +18,12 @@ var pingCmd = &cobra.Command{
 	Long: `check connectivity and latency from this host to WireGuard peers.
 
 Examples:
-  netclient ping                    # check all peers on all networks (uses default address)
-  netclient ping -n mynet           # check all peers on network "mynet"
-  netclient ping -p node-a          # check connectivity to peer "node-a" across all networks
-  netclient ping -n mynet -p node-a # check connectivity to peer "node-a" on "mynet"
-  netclient ping -4                 # use IPv4 addresses (Address4 field)
-  netclient ping -6                 # use IPv6 addresses (Address6 field)`,
+  fomiclient ping                    # check all peers on all networks (uses default address)
+  fomiclient ping -n mynet           # check all peers on network "mynet"
+  fomiclient ping -p node-a          # check connectivity to peer "node-a" across all networks
+  fomiclient ping -n mynet -p node-a # check connectivity to peer "node-a" on "mynet"
+  fomiclient ping -4                 # use IPv4 addresses (Address4 field)
+  fomiclient ping -6                 # use IPv6 addresses (Address6 field)`,
 	Run: func(cmd *cobra.Command, args []string) {
 		jsonOutput, err := cmd.Flags().GetBool("json")
 		if err != nil {

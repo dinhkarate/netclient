@@ -6,12 +6,12 @@ import (
 	"net/http"
 	"runtime"
 
-	"github.com/gravitl/netclient/auth"
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/daemon"
-	"github.com/gravitl/netclient/dns"
-	"github.com/gravitl/netclient/ncutils"
-	"github.com/gravitl/netclient/wireguard"
+	"github.com/dinhkarate/netclient/auth"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/daemon"
+	"github.com/dinhkarate/netclient/dns"
+	"github.com/dinhkarate/netclient/ncutils"
+	"github.com/dinhkarate/netclient/wireguard"
 	"github.com/gravitl/netmaker/logger"
 	"github.com/gravitl/netmaker/models"
 )

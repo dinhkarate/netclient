@@ -6,26 +6,26 @@ import (
 	"os"
 	"syscall"
 
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/ncutils"
 	"github.com/gravitl/netmaker/logger"
 )
 
-const MacServiceName = "com.gravitl.netclient"
+const MacServiceName = "com.gravitl.fomiclient"
 const MacExecDir = "/usr/local/bin/"
 
-// install- Creates a daemon service from the netclient under LaunchAgents for MacOS
+// install- Creates a daemon service from the fomiclient under LaunchAgents for MacOS
 func install() error {
 	stop()
 	binarypath, err := os.Executable()
 	if err != nil {
 		return err
 	}
-	if ncutils.FileExists(MacExecDir + "netclient") {
-		os.Remove(MacExecDir + "netclient")
-		logger.Log(0, "updating netclient binary in", MacExecDir)
+	if ncutils.FileExists(MacExecDir + "fomiclient") {
+		os.Remove(MacExecDir + "fomiclient")
+		logger.Log(0, "updating fomiclient binary in", MacExecDir)
 	}
-	if err := ncutils.Copy(binarypath, MacExecDir+"netclient"); err != nil {
+	if err := ncutils.Copy(binarypath, MacExecDir+"fomiclient"); err != nil {
 		logger.Log(0, err.Error())
 		return err
 	}
@@ -62,7 +62,7 @@ func hardRestart() error {
 	return nil
 }
 
-// cleanUp - Removes the netclient checkin daemon from LaunchDaemons
+// cleanUp - Removes the fomiclient checkin daemon from LaunchDaemons
 func cleanUp() error {
 	var faults bool
 	if _, err := ncutils.RunCmd("launchctl unload /Library/LaunchDaemons/"+MacServiceName+".plist", true); err != nil {
@@ -79,7 +79,7 @@ func cleanUp() error {
 	if err := os.RemoveAll(config.GetNetclientPath()); err != nil {
 		faults = true
 	}
-	if err := os.Remove(MacExecDir + "netclient"); err != nil {
+	if err := os.Remove(MacExecDir + "fomiclient"); err != nil {
 		faults = true
 	}
 	if faults {
@@ -100,26 +100,26 @@ func createMacService(servicename string) error {
 	daemonstring := macDaemonString()
 	daemonbytes := []byte(daemonstring)
 
-	if !ncutils.FileExists("/Library/LaunchDaemons/com.gravitl.netclient.plist") {
-		err = os.WriteFile("/Library/LaunchDaemons/com.gravitl.netclient.plist", daemonbytes, 0644)
+	if !ncutils.FileExists("/Library/LaunchDaemons/com.gravitl.fomiclient.plist") {
+		err = os.WriteFile("/Library/LaunchDaemons/com.gravitl.fomiclient.plist", daemonbytes, 0644)
 	}
 	return err
 }
 
-// macDaemonString - the file contents for the mac netclient daemon service (launchdaemon)
+// macDaemonString - the file contents for the mac fomiclient daemon service (launchdaemon)
 func macDaemonString() string {
 	return `<?xml version='1.0' encoding='UTF-8'?>
 <!DOCTYPE plist PUBLIC \"-//Apple Computer//DTD PLIST 1.0//EN\" \"http://www.apple.com/DTDs/PropertyList-1.0.dtd\" >
 <plist version='1.0'>
 <dict>
-	<key>Label</key><string>com.gravitl.netclient</string>
+	<key>Label</key><string>com.gravitl.fomiclient</string>
 	<key>ProgramArguments</key>
 		<array>
-			<string>/usr/local/bin/netclient</string>
+			<string>/usr/local/bin/fomiclient</string>
 			<string>daemon</string>
 		</array>
-	<key>StandardOutPath</key><string>/var/log/com.gravitl.netclient.log</string>
-	<key>StandardErrorPath</key><string>/var/log/com.gravitl.netclient.log</string>
+	<key>StandardOutPath</key><string>/var/log/com.gravitl.fomiclient.log</string>
+	<key>StandardErrorPath</key><string>/var/log/com.gravitl.fomiclient.log</string>
 	<key>RunAtLoad</key>
 	<true/>
 	<key>KeepAlive</key>

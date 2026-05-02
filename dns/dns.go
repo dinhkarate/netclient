@@ -6,8 +6,8 @@ import (
 	"net"
 	"sync"
 
-	dnscache "github.com/gravitl/netclient/dns/cache"
-	dnsconfig "github.com/gravitl/netclient/dns/config"
+	dnscache "github.com/dinhkarate/netclient/dns/cache"
+	dnsconfig "github.com/dinhkarate/netclient/dns/config"
 	"github.com/gravitl/netmaker/logger"
 	"github.com/gravitl/netmaker/models"
 	"github.com/miekg/dns"

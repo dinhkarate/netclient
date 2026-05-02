@@ -6,7 +6,7 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/gravitl/netclient/functions"
+	"github.com/dinhkarate/netclient/functions"
 	"github.com/gravitl/netmaker/logger"
 	"github.com/spf13/cobra"
 )
@@ -23,10 +23,10 @@ var peersCmd = &cobra.Command{
 - Allowed IPs
 
 For example:
-netclient peers           // display peers for all networks (grouped by network)
-netclient peers mynet     // display peers only for network "mynet"
-netclient peers -j        // display peers for all networks in JSON format
-netclient peers mynet -j  // display peers for network "mynet" in JSON format`,
+fomiclient peers           // display peers for all networks (grouped by network)
+fomiclient peers mynet     // display peers only for network "mynet"
+fomiclient peers -j        // display peers for all networks in JSON format
+fomiclient peers mynet -j  // display peers for network "mynet" in JSON format`,
 	Args: cobra.RangeArgs(0, 1),
 	Run: func(cmd *cobra.Command, args []string) {
 		jsonOutput, err := cmd.Flags().GetBool("json")

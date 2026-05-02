@@ -8,8 +8,8 @@ import (
 	"sync"
 	"time"
 
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/dns/querycache"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/dns/querycache"
 	"github.com/gravitl/netmaker/logger"
 	"github.com/gravitl/netmaker/models"
 	"github.com/miekg/dns"

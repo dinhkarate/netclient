@@ -14,4 +14,4 @@
 - [ ] My functions are <= 80 lines.
 - [ ] I have had my code reviewed by a peer.
 - [ ] My unit tests pass locally.
-- [ ] Netclient & Netmaker are awesome.
+- [ ] Fomiclient & Netmaker are awesome.

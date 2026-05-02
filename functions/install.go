@@ -9,8 +9,8 @@ import (
 	"strings"
 	"time"
 
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/daemon"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/daemon"
 	"golang.org/x/exp/slog"
 )
 
@@ -46,21 +46,21 @@ func Install() error {
 	// On Windows, also compare case-insensitively
 	if runtime.GOOS == "windows" {
 		if strings.EqualFold(sourceAbs, destAbs) {
-			fmt.Println("attempting to reinstall netclient on top of itself")
+			fmt.Println("attempting to reinstall fomiclient on top of itself")
 			fmt.Println("  specify the full path of the new binary")
-			fmt.Println("  eg ./netclient install")
+			fmt.Println("  eg ./fomiclient install")
 			return errors.New("path error")
 		}
 	} else {
 		if sourceAbs == destAbs {
-			fmt.Println("attempting to reinstall netclient on top of itself")
+			fmt.Println("attempting to reinstall fomiclient on top of itself")
 			fmt.Println("  specify the full path of the new binary")
-			fmt.Println("  eg ./netclient install")
+			fmt.Println("  eg ./fomiclient install")
 			return errors.New("path error")
 		}
 	}
 	if err := daemon.Stop(); err != nil {
-		slog.Warn("stopping netclient daemon", "error", err)
+		slog.Warn("stopping fomiclient daemon", "error", err)
 	}
 	time.Sleep(time.Second << 1)
 	if err := daemon.Install(); err != nil {

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"net"
 
-	"github.com/gravitl/netclient/config"
+	"github.com/dinhkarate/netclient/config"
 	"github.com/gravitl/netmaker/logger"
 	"github.com/gravitl/netmaker/models"
 	"github.com/gravitl/netmaker/schema"

@@ -8,9 +8,9 @@ import (
 	"os"
 
 	"github.com/google/uuid"
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/daemon"
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/daemon"
+	"github.com/dinhkarate/netclient/ncutils"
 	"github.com/gravitl/netmaker/logger"
 	"github.com/gravitl/netmaker/models"
 )
@@ -65,7 +65,7 @@ func Register(token string) error {
 	}
 
 	if config.CurrServer != "" && config.CurrServer != registerResponse.ServerConf.Server {
-		fmt.Println("WARNING: Joining any network on another server will disconnect netclient from the networks of the current server ->", config.CurrServer)
+		fmt.Println("WARNING: Joining any network on another server will disconnect fomiclient from the networks of the current server ->", config.CurrServer)
 	}
 
 	handleRegisterResponse(&registerResponse)

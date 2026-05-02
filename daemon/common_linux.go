@@ -7,8 +7,8 @@ import (
 	"strings"
 	"syscall"
 
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/ncutils"
 	"github.com/gravitl/netmaker/logger"
 	"golang.org/x/exp/slog"
 )
@@ -16,21 +16,21 @@ import (
 const ExecDir = "/sbin/"
 
 func install() error {
-	slog.Info("installing netclient binary")
+	slog.Info("installing fomiclient binary")
 	binarypath, err := os.Executable()
 	if err != nil {
 		return err
 	}
-	if ncutils.FileExists(ExecDir + "netclient") {
-		slog.Info("updating netclient binary in", "path", ExecDir)
+	if ncutils.FileExists(ExecDir + "fomiclient") {
+		slog.Info("updating fomiclient binary in", "path", ExecDir)
 	}
-	err = ncutils.Copy(binarypath, ExecDir+"netclient")
+	err = ncutils.Copy(binarypath, ExecDir+"fomiclient")
 	if err != nil {
 		slog.Error(err.Error())
 		return err
 	}
 
-	slog.Info("install netclient service file")
+	slog.Info("install fomiclient service file")
 	switch config.Netclient().InitType {
 	case config.Systemd:
 		return setupSystemDDaemon()
@@ -51,7 +51,7 @@ func install() error {
 func start() error {
 	host := config.Netclient()
 	if !host.DaemonInstalled {
-		slog.Warn("netclient daemon not installed")
+		slog.Warn("fomiclient daemon not installed")
 	}
 	switch host.InitType {
 	case config.Systemd:
@@ -73,7 +73,7 @@ func start() error {
 func stop() error {
 	host := config.Netclient()
 	if !host.DaemonInstalled {
-		slog.Warn("netclient daemon not installed")
+		slog.Warn("fomiclient daemon not installed")
 	}
 	switch host.InitType {
 	case config.Systemd:
@@ -108,7 +108,7 @@ func restart() error {
 func hardRestart() error {
 	host := config.Netclient()
 	if !host.DaemonInstalled {
-		slog.Warn("netclient daemon not installed")
+		slog.Warn("fomiclient daemon not installed")
 	}
 	switch host.InitType {
 	case config.Systemd:
@@ -131,12 +131,12 @@ func cleanUp() error {
 	var faults string
 	host := config.Netclient()
 	if host.DaemonInstalled {
-		slog.Info("stopping netclient service")
+		slog.Info("stopping fomiclient service")
 		if err := stop(); err != nil {
-			logger.Log(0, "failed to stop netclient service", err.Error())
-			faults = "failed to stop netclient service: "
+			logger.Log(0, "failed to stop fomiclient service", err.Error())
+			faults = "failed to stop fomiclient service: "
 		}
-		slog.Info("removing netclient service")
+		slog.Info("removing fomiclient service")
 		var err error
 		switch host.InitType {
 		case config.Systemd:
@@ -156,22 +156,22 @@ func cleanUp() error {
 			faults = faults + err.Error()
 		}
 	}
-	slog.Info("removing netclient config files")
+	slog.Info("removing fomiclient config files")
 	if err := os.RemoveAll(config.GetNetclientPath()); err != nil {
-		slog.Error("Removing netclient configs:", "error", err)
+		slog.Error("Removing fomiclient configs:", "error", err)
 		faults = faults + err.Error()
 	}
-	slog.Info("removing netclient binary")
-	if err := os.Remove(ExecDir + "netclient"); err != nil {
-		slog.Error("Removing netclient binary:", "error", err)
+	slog.Info("removing fomiclient binary")
+	if err := os.Remove(ExecDir + "fomiclient"); err != nil {
+		slog.Error("Removing fomiclient binary:", "error", err)
 		faults = faults + err.Error()
 	}
-	slog.Info("removing netclient log")
+	slog.Info("removing fomiclient log")
 	if host.InitType == config.Systemd || host.InitType == config.Initd {
 		slog.Info("log files not removed for systemd or initd", "init type", host.InitType)
 	} else {
-		if err := os.Remove("/var/log/netclient.log"); err != nil {
-			slog.Error("Removing netclient log:", "error", err)
+		if err := os.Remove("/var/log/fomiclient.log"); err != nil {
+			slog.Error("Removing fomiclient log:", "error", err)
 			faults = faults + err.Error()
 		}
 	}

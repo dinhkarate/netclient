@@ -7,12 +7,12 @@ import (
 	"sync"
 	"time"
 
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/ncutils"
 	"github.com/gravitl/netmaker/logger"
 
-	dnscache "github.com/gravitl/netclient/dns/cache"
-	dnsconfig "github.com/gravitl/netclient/dns/config"
+	dnscache "github.com/dinhkarate/netclient/dns/cache"
+	dnsconfig "github.com/dinhkarate/netclient/dns/config"
 	"github.com/miekg/dns"
 	"golang.org/x/exp/slog"
 )

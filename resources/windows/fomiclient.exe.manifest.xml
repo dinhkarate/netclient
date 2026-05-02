@@ -3,10 +3,10 @@
     <assemblyIdentity
             version="1.5.1.0"
             processorArchitecture="*"
-            name="netclient.exe"
+            name="fomiclient.exe"
             type="win32"
     />
-    <description>Netclient</description>
+    <description>Fomiclient</description>
     <trustInfo xmlns="urn:schemas-microsoft-com:asm.v3">
         <security>
             <requestedPrivileges>

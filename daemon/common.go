@@ -7,13 +7,13 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/ncutils"
 	"golang.org/x/exp/slog"
 )
 
 // isDaemonProcess is set to true when the current process is the long-running
-// daemon (as opposed to a short-lived CLI invocation like "netclient join").
+// daemon (as opposed to a short-lived CLI invocation like "fomiclient join").
 // This lets restart logic choose between self-signalling (safe inside the
 // daemon) and going through the service manager (required from CLI).
 var isDaemonProcess bool
@@ -23,7 +23,7 @@ func SetDaemonMode() {
 	isDaemonProcess = true
 }
 
-// Install - Calls the correct function to install the netclient as a daemon service on the given operating system.
+// Install - Calls the correct function to install the fomiclient as a daemon service on the given operating system.
 func Install() error {
 	return install()
 }
@@ -54,7 +54,7 @@ func CleanUp() error {
 	return cleanUp()
 }
 
-// RemoveAllLockFiles - removes all lock files used by netclient
+// RemoveAllLockFiles - removes all lock files used by fomiclient
 func RemoveAllLockFiles() {
 	// remove config lockfile
 	lockfile := filepath.Join(os.TempDir(), config.ConfigLockfile)
@@ -77,10 +77,10 @@ func RemoveAllLockFiles() {
 		slog.Error("failed to remove server lockfile", "err", err)
 	}
 
-	// remove netclient lock file
-	lockfile = filepath.Join(os.TempDir(), "netclient-lock")
+	// remove fomiclient lock file
+	lockfile = filepath.Join(os.TempDir(), "fomiclient-lock")
 	err = os.Remove(lockfile)
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
-		slog.Error("failed to remove netclient lockfile", "err", err)
+		slog.Error("failed to remove fomiclient lockfile", "err", err)
 	}
 }

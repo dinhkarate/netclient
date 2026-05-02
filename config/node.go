@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"sync"
 
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/ncutils"
 	"github.com/gravitl/netmaker/models"
 )
 
@@ -21,7 +21,7 @@ type NodeMap map[string]Node
 var Nodes NodeMap
 
 // NodeLockFile is name of lockfile for controlling access to node config file on disk
-const NodeLockfile = "netclient-nodes.lck"
+const NodeLockfile = "fomiclient-nodes.lck"
 
 // Node provides configuration of a node
 type Node struct {

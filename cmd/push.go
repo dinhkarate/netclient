@@ -1,12 +1,12 @@
 package cmd
 
 import (
-	"github.com/gravitl/netclient/functions"
+	"github.com/dinhkarate/netclient/functions"
 	"github.com/gravitl/netmaker/logger"
 	"github.com/spf13/cobra"
 )
 
-// pushCmd represents the `netclient push` command
+// pushCmd represents the `fomiclient push` command
 var pushCmd = &cobra.Command{
 	Use:   "push",
 	Short: "push host config to server",

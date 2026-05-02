@@ -5,23 +5,23 @@ import (
 	"fmt"
 	"net/http"
 
-	"github.com/gravitl/netclient/auth"
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/daemon"
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/auth"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/daemon"
+	"github.com/dinhkarate/netclient/ncutils"
 	"golang.zx2c4.com/wireguard/wgctrl/wgtypes"
 )
 
 // SwitchServer - switches netclient server context
 func SwitchServer(server string) error {
-	fmt.Println("setting netclient server context to " + server)
+	fmt.Println("setting fomiclient server context to " + server)
 	if config.GetServer(server) == nil {
 		return errors.New("server config not found")
 	}
 	currServerCtx, err := config.GetCurrServerCtxFromFile()
 	if err == nil {
 		if server == currServerCtx {
-			fmt.Println("netclient already switched to " + server + " context")
+			fmt.Println("fomiclient already switched to " + server + " context")
 			return nil
 		}
 	}

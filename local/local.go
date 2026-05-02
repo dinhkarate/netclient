@@ -7,7 +7,7 @@ import (
 	"os"
 	"runtime"
 
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/ncutils"
 	"github.com/gravitl/netmaker/logger"
 )
 

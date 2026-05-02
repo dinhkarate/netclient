@@ -4,7 +4,7 @@ package wireguard
 import (
 	"net"
 
-	"github.com/gravitl/netclient/config"
+	"github.com/dinhkarate/netclient/config"
 )
 
 // IfaceExists - return true if you can find the iface

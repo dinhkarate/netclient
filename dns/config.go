@@ -5,9 +5,9 @@ import (
 	"net"
 	"strings"
 
-	"github.com/gravitl/netclient/config"
-	dnsconfig "github.com/gravitl/netclient/dns/config"
-	"github.com/gravitl/netclient/ncutils"
+	"github.com/dinhkarate/netclient/config"
+	dnsconfig "github.com/dinhkarate/netclient/dns/config"
+	"github.com/dinhkarate/netclient/ncutils"
 )
 
 func Configure() error {

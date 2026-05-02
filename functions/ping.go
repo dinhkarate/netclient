@@ -8,9 +8,9 @@ import (
 	"strings"
 	"sync"
 
-	"github.com/gravitl/netclient/config"
-	"github.com/gravitl/netclient/metrics"
-	"github.com/gravitl/netclient/networking"
+	"github.com/dinhkarate/netclient/config"
+	"github.com/dinhkarate/netclient/metrics"
+	"github.com/dinhkarate/netclient/networking"
 	"github.com/gravitl/netmaker/models"
 	"golang.org/x/text/width"
 )

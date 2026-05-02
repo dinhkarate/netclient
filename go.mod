@@ -1,4 +1,4 @@
-module github.com/gravitl/netclient
+module github.com/dinhkarate/netclient
 
 go 1.25.3
 

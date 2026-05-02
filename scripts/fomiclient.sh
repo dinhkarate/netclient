@@ -54,8 +54,8 @@ if [ "${FIREWALL}" != "" ]; then
 fi
 
 # Join network
-echo "[netclient] joining network"
-JOIN_CMD="/root/netclient join $TOKEN_CMD $PORT_CMD $ENDPOINT_CMD $MTU_CMD $HOSTNAME_CMD $STATIC_CMD $STATIC_PORT_CMD $IFACE_CMD $ENDPOINT6_CMD $FIREWALL_CMD"
+echo "[fomiclient] joining network"
+JOIN_CMD="/root/fomiclient join $TOKEN_CMD $PORT_CMD $ENDPOINT_CMD $MTU_CMD $HOSTNAME_CMD $STATIC_CMD $STATIC_PORT_CMD $IFACE_CMD $ENDPOINT6_CMD $FIREWALL_CMD"
 $JOIN_CMD
 if [ $? -ne 0 ]; then
     echo "Failed to join, quitting."
@@ -63,5 +63,5 @@ if [ $? -ne 0 ]; then
 fi
 
 # Run daemon directly as the foreground process
-echo "[netclient] starting netclient daemon"
-exec /root/netclient daemon $VERBOSITY_CMD
+echo "[fomiclient] starting fomiclient daemon"
+exec /root/fomiclient daemon $VERBOSITY_CMD

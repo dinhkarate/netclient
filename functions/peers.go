@@ -7,9 +7,9 @@ import (
 	"strings"
 	"time"
 
-	"github.com/gravitl/netclient/ncutils"
-	"github.com/gravitl/netclient/networking"
-	"github.com/gravitl/netclient/wireguard"
+	"github.com/dinhkarate/netclient/ncutils"
+	"github.com/dinhkarate/netclient/networking"
+	"github.com/dinhkarate/netclient/wireguard"
 	"golang.zx2c4.com/wireguard/wgctrl"
 )
 
